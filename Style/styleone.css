@@ -1,0 +1,284 @@
+:root {
+  /* Global CSS Variables
+     These define the color palette, font, and reusable values
+     so the theme stays consistent across all pages. */
+  --primary: #1E40AF;     /* Main brand color (blue) */
+  --secondary: #0F172A;   /* Dark background for nav bar */
+  --accent: #EF4444;      /* Highlight color (red) for hover effects */
+  --bg: #FFFFFF;          /* Page background (white) */
+  --text-dark: #0F172A;   /* Default text color (dark navy) */
+  --text-light: #64748B;  /* Secondary text color (gray) */
+  --font: 'Inter', system-ui, sans-serif; /* Font family */
+}
+
+body {
+  /* Global Body Styles
+     Applies font, background, and text color to the whole page. */
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------- INDEX.HTML ---------------- */
+
+/* Navigation Bar
+   Creates a horizontal nav bar with links spaced evenly.
+   Hover effect changes link color to accent red. */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--secondary);
+  padding: 16px;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+}
+nav a {
+  color: var(--bg);
+  text-decoration: none;
+}
+nav a:hover {
+  color: var(--accent);
+  transition: color 0.3s ease;
+}
+
+/* Hero Section
+   Centers profile image and text.
+   Image styled as a circle with border and hover zoom effect. */
+#hero {
+  text-align: center;
+  padding: 32px;
+}
+#hero img {
+  width: 200px;
+  border-radius: 50%;
+  border: 4px solid var(--primary);
+}
+#hero img:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+/* General Section Styling
+   Adds padding, margin, and rounded borders to all sections. */
+section {
+  padding: 24px;
+  margin: 16px;
+  border: 1px solid var(--text-light);
+  border-radius: 8px;
+}
+
+/* Personality Section
+   Styles each personality article with borders and background.
+   Highlights headings and motto text. */
+#personality article {
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid var(--text-light);
+  border-radius: 6px;
+  background: #fdfdfd;
+}
+#personality h3 {
+  color: var(--primary);
+}
+#personality em {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Favorites Section
+   Adds spacing and card layout for favorite items. */
+#favorites {
+  margin-top: 32px;
+}
+#favorites ol, #favorites ul {
+  padding-left: 20px;
+}
+.card-container {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.card {
+  flex: 1 1 200px;
+  border: 1px solid var(--text-light);
+  border-radius: 8px;
+  padding: 16px;
+  background: #f9f9f9;
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+/* References Section
+   Removes default list style, adds spacing, and hover color change for links. */
+#references ul {
+  list-style-type: none;
+  padding: 0;
+}
+#references li {
+  margin-bottom: 8px;
+}
+#references a {
+  color: var(--primary);
+}
+#references a:hover {
+  color: var(--accent);
+  transition: color 0.3s ease;
+}
+
+/* Reflections Section
+   Adds hover highlight to articles and card layout for reflections. */
+#development article:hover {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-left: 4px solid var(--primary);
+  background: #f9f9f9;
+}
+.reflection-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.reflection-card {
+  flex: 1 1 250px;
+  border: 1px solid var(--text-light);
+  border-radius: 8px;
+  padding: 16px;
+  background: #fdfdfd;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.reflection-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-color: var(--accent);
+}
+.reflection-card h3 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+/* ---------------- SKILLS.HTML ---------------- */
+
+/* Skills Table
+   Styles resume/skills matrix with borders and padding. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid var(--text-light);
+  padding: 8px;
+  text-align: left;
+}
+
+/* Project Showcase Cards
+   Flexbox layout for project cards.
+   Hover effect lifts card and changes border color. */
+.project-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.project-card {
+  flex: 1 1 250px;
+  border: 1px solid var(--text-light);
+  border-radius: 8px;
+  padding: 16px;
+  background: #fdfdfd;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-color: var(--accent);
+}
+.project-card h3 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.project-card .btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--primary);
+  color: var(--bg);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+.project-card .btn:hover {
+  background: var(--accent);
+}
+
+/* ---------------- CONTACT.HTML ---------------- */
+
+/* Contact Form
+   Vertical layout with spacing between inputs.
+   Buttons styled with primary color and hover accent. */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+input, textarea, button {
+  padding: 8px;
+  border: 1px solid var(--text-light);
+  border-radius: 4px;
+}
+button {
+  background: var(--primary);
+  color: var(--bg);
+  cursor: pointer;
+}
+button:hover {
+  background: var(--accent);
+  transition: background 0.3s ease;
+}
+
+/* Logo Styling
+   Sets logo size, spacing, and hover zoom effect. */
+.logo {
+  height: 50px;
+  margin-right: 16px;
+  cursor: pointer;
+}
+.logo:hover {
+  transform: scale(1.1);
+  transition: transform 0.3s ease;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+/* Desktop Layout
+   Two-column grid for main content when screen is wide. */
+@media (min-width: 950px) {
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+/* Mobile Layout
+   Stacks nav links vertically and shrinks hero image for small screens. */
+@media (max-width: 600px) {
+  nav ul {
+    flex-direction: column;
+    gap: 8px;
+  }
+  #hero img {
+    width: 150px;
+  }
+}
